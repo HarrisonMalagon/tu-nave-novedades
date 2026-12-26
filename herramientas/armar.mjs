@@ -124,6 +124,10 @@ export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
     return { country: pais, updated: todos.map((a) => String(a.d.revisado)).sort().at(-1), lines: todos.flatMap((a) => telefonos(a, a.mal)) };
   });
   if (phones.length) data.phones = phones;
+  // Los cuadrantes pesan: aquí solo va cuándo cambiaron, y la app baja el de su ciudad si le falta.
+  const zonas = join(raiz, 'cuadrantes');
+  const patrols = (existsSync(zonas) ? readdirSync(zonas) : []).filter((f) => f.endsWith('.json')).sort().map((f) => ({ city: f.slice(0, -5), updated: JSON.parse(readFileSync(join(zonas, f), 'utf8')).updated }));
+  if (patrols.length) data.patrols = patrols;
   if (existsSync(join(raiz, 'datos', 'camaras.json'))) data.cameras = abrir('camaras.json');
   if (existsSync(join(raiz, 'datos', 'contacto.json'))) data.contact = abrir('contacto.json')?.enlace;
   return { data, problemas, ciudades };

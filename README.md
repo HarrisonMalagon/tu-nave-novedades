@@ -14,6 +14,7 @@ Datos públicos que la app Tu Nave descarga sola: pico y placa, teléfonos útil
 | `datos/aliados/` | Talleres y tiendas con beneficios |
 | `datos/clubes/` y `datos/rodadas/` | Clubes y sus salidas |
 | `datos/fondos-de-ciudad/` | Dibujos para el fondo del garaje |
+| `cuadrantes/` | Cuadrantes de policía y CAI de Bogotá. **Se trae solo cada día: no lo edites** |
 | `plantillas/` | Ejemplos para copiar. No llegan a la app |
 | `herramientas/` | Lo que revisa y une los archivos |
 | `tunave.json` | Lo que descarga la app. **Se arma solo: no lo edites** |
@@ -55,5 +56,9 @@ Otro país es otra carpeta, con su código de dos letras: `datos/telefonos/ec/`.
 ## Agregar otra cosa
 
 Copia una plantilla en su carpeta de `datos/` y ponle un nombre corto, en minúsculas y con guiones, como `taller-el-piston.json`. Las ciudades van igual: `cali`, `bogota`.
+
+## Fuentes con licencia
+
+`cuadrantes/bogota.json` sale de los [datos abiertos de Bogotá](https://datosabiertos.bogota.gov.co/dataset/cuadrantes-de-policia-bogota-d-c), de la Secretaría de Seguridad y la Policía Nacional, con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Los bordes están simplificados; ese archivo se comparte con la misma licencia.
 
 ¿Viste un error? Abre un *issue* con el enlace a la fuente.
