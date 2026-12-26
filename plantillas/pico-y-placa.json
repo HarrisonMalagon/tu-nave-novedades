@@ -1,0 +1,35 @@
+{
+  "nombre": "Pereira",
+  "sitio": "https://www.pereira.gov.co",
+  "vehiculos": [
+    "carro",
+    "camioneta"
+  ],
+  "exentos": [
+    "moto",
+    "electrica"
+  ],
+  "horario": "6:00 a. m. a 7:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": false,
+      "desde": "2027-01-12",
+      "hasta": "2027-06-30",
+      "digitos": {
+        "lunes": "01",
+        "martes": "23",
+        "miercoles": "45",
+        "jueves": "67",
+        "viernes": "89"
+      },
+      "suspendido": [],
+      "revisado": "2027-01-05",
+      "fuentes": [
+        {
+          "nombre": "Decreto 000 de 2027",
+          "enlace": "https://www.pereira.gov.co"
+        }
+      ]
+    }
+  ]
+}

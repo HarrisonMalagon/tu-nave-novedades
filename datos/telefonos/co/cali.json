@@ -1,0 +1,30 @@
+{
+  "revisado": "2026-12-26",
+  "lineas": [
+    {
+      "nombre": "Tránsito",
+      "numero": "127",
+      "para": "Accidentes y reportes de movilidad",
+      "fuente": "https://www.cali.gov.co/publicaciones/140522/recomendaciones-en-caso-de-emergencias/"
+    },
+    {
+      "nombre": "Ambulancia por accidente vial",
+      "numero": "125",
+      "para": "Secretaría de Salud de Cali",
+      "nota": "Publicada en 2022. Si no contesta, marca 123.",
+      "fuente": "https://www.cali.gov.co/publicaciones/172124/linea-125-para-solicitud-de-ambulancias-otro-avance-en-la-lucha-contra-la-guerra-del-centavo/"
+    },
+    {
+      "nombre": "Cruz Roja",
+      "numero": "132",
+      "para": "Atención de emergencias",
+      "fuente": "https://www.cali.gov.co/publicaciones/140522/recomendaciones-en-caso-de-emergencias/"
+    },
+    {
+      "nombre": "Fuga de gas",
+      "numero": "164",
+      "para": "Escapes de gas",
+      "fuente": "https://www.cali.gov.co/publicaciones/140522/recomendaciones-en-caso-de-emergencias/"
+    }
+  ]
+}

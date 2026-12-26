@@ -1,0 +1,82 @@
+{
+  "revisado": "2026-12-26",
+  "lineas": [
+    {
+      "nombre": "Emergencias",
+      "numero": "123",
+      "para": "Policía, ambulancia o bomberos",
+      "grupo": "emergencia",
+      "fuente": "https://www.policia.gov.co/"
+    },
+    {
+      "nombre": "Bomberos",
+      "numero": "119",
+      "para": "Incendios y rescates",
+      "grupo": "emergencia",
+      "fuente": "https://dnbc.gov.co/wp-content/uploads/2024/09/ALERTA-TEMPRANA-PREVENTIVA-No.-003.pdf"
+    },
+    {
+      "nombre": "Defensa Civil",
+      "numero": "144",
+      "para": "Rescates e inundaciones",
+      "grupo": "emergencia",
+      "fuente": "https://www.defensacivil.gov.co/"
+    },
+    {
+      "nombre": "Gaula",
+      "numero": "165",
+      "para": "Secuestro y extorsión",
+      "grupo": "emergencia",
+      "fuente": "https://www.policia.gov.co/"
+    },
+    {
+      "nombre": "INVIAS y seguridad vial",
+      "numero": "#767",
+      "para": "Estado de las vías y emergencias, las 24 horas",
+      "grupo": "carretera",
+      "fuente": "https://www.supertransporte.gov.co/index.php/comunicaciones-2026/ministerio-de-transporte-despliega-operacion-nacional-para-proteger-a-millones-de-viajeros-durante-la-temporada-de-navidad-y-ano-nuevo/"
+    },
+    {
+      "nombre": "WhatsApp del #767",
+      "enlace": "https://wa.me/573058925520",
+      "para": "El chat de INVIAS, 305 892 5520",
+      "grupo": "carretera",
+      "fuente": "https://www.invias.gov.co/"
+    },
+    {
+      "nombre": "Supertransporte",
+      "numero": "018000 915 615",
+      "para": "Quejas de buses, terminales y peajes",
+      "grupo": "carretera",
+      "fuente": "https://www.supertransporte.gov.co/"
+    },
+    {
+      "nombre": "Estado de las vías",
+      "enlace": "https://www.policia.gov.co/estado-de-las-vias",
+      "para": "Página de la Policía de Tránsito",
+      "grupo": "carretera",
+      "fuente": "https://www.policia.gov.co/estado-de-las-vias"
+    },
+    {
+      "nombre": "Orientación a mujeres",
+      "numero": "155",
+      "para": "Violencia contra la mujer",
+      "grupo": "apoyo",
+      "fuente": "https://www.policia.gov.co/"
+    },
+    {
+      "nombre": "Protección a la niñez",
+      "numero": "141",
+      "para": "Línea del ICBF, a toda hora",
+      "grupo": "apoyo",
+      "fuente": "https://www.icbf.gov.co/linea-de-proteccion-ninos-ninas-y-adolescentes-141"
+    },
+    {
+      "nombre": "Salud mental",
+      "numero": "106",
+      "para": "Escucha y apoyo emocional",
+      "grupo": "apoyo",
+      "fuente": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/directorio-salud-mental-prevencion-suicidio-minsalud.pdf"
+    }
+  ]
+}

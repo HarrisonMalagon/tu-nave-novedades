@@ -1,0 +1,53 @@
+{
+  "nombre": "Cali",
+  "sitio": "https://www.cali.gov.co/movilidad/",
+  "vehiculos": [
+    "carro",
+    "camioneta"
+  ],
+  "exentos": [
+    "moto",
+    "electrica"
+  ],
+  "horario": "6:00 a. m. a 7:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-07-01",
+      "hasta": "2026-12-31",
+      "digitos": {
+        "lunes": "90",
+        "martes": "12",
+        "miercoles": "34",
+        "jueves": "56",
+        "viernes": "78"
+      },
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Occidente, 24 dic 2026",
+          "enlace": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+        }
+      ]
+    },
+    {
+      "confirmado": false,
+      "nota": "Anunciado sin decreto. Falta la fecha exacta de inicio y de fin, y si habrá una semana pedagógica.",
+      "desde": "2027-01-01",
+      "hasta": "",
+      "digitos": {
+        "lunes": "78",
+        "martes": "90",
+        "miercoles": "12",
+        "jueves": "34",
+        "viernes": "56"
+      },
+      "fuentes": [
+        {
+          "nombre": "Occidente, 24 dic 2026",
+          "enlace": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "titulo": "Título corto",
+  "texto": "Qué cambia y desde cuándo.",
+  "fecha": "2027-01-05",
+  "hasta": "2027-01-31",
+  "tipo": "norma",
+  "importante": false,
+  "enlace": "https://www.ejemplo.gov.co",
+  "ciudades": [
+    "cali"
+  ],
+  "vehiculos": [
+    "moto"
+  ]
+}

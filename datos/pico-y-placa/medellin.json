@@ -1,0 +1,43 @@
+{
+  "nombre": "Medellín",
+  "sitio": "https://www.medellin.gov.co/es/secretaria-de-movilidad/",
+  "vehiculos": [
+    "carro",
+    "camioneta",
+    "moto"
+  ],
+  "exentos": [
+    "electrica"
+  ],
+  "primerNumero": [
+    "moto"
+  ],
+  "horario": "5:00 a. m. a 8:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-08-03",
+      "hasta": "2027-01-29",
+      "digitos": {
+        "lunes": "58",
+        "martes": "14",
+        "miercoles": "02",
+        "jueves": "36",
+        "viernes": "79"
+      },
+      "suspendido": [
+        {
+          "desde": "2026-12-23",
+          "hasta": "2027-01-11"
+        }
+      ],
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Semana, 20 dic 2026",
+          "enlace": "https://www.semana.com/nacion/medellin/articulo/alcaldia-de-medellin-levanta-el-pico-y-placa-en-diciembre-desde-cuando-inicia-que-dias-aplica-y-cuando-vuelve-en-enero-de-2027/202632/"
+        }
+      ]
+    }
+  ]
+}

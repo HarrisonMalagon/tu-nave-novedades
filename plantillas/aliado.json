@@ -1,0 +1,10 @@
+{
+  "nombre": "Taller Ejemplo",
+  "texto": "Qué ofrece.",
+  "beneficio": "10 % en cambio de aceite",
+  "ciudades": [
+    "cali"
+  ],
+  "telefono": "300 000 0000",
+  "enlace": "https://www.ejemplo.com"
+}

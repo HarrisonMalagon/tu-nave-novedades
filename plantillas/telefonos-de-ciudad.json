@@ -1,0 +1,12 @@
+{
+  "revisado": "2026-12-26",
+  "lineas": [
+    {
+      "nombre": "Tránsito",
+      "numero": "127",
+      "para": "Accidentes y reportes de movilidad",
+      "nota": "Opcional: algo que convenga saber antes de llamar.",
+      "fuente": "https://www.ejemplo.gov.co"
+    }
+  ]
+}
