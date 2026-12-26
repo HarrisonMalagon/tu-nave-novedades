@@ -12,6 +12,21 @@ const celular = (s) => limpio(s).replace(/\D/g, '');
 const titulo = (s) => limpio(s).toLowerCase().replace(/(^|[ .(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10);
 
+/** En GitHub, el motivo queda visible en la página de la ejecución. */
+function parar(motivo) {
+  console.error(process.env.GITHUB_ACTIONS ? `::error::${motivo}` : motivo);
+  process.exit(1);
+}
+/** La página oficial a veces no responde a la primera. */
+async function insistir(pedir) {
+  for (let i = 1; ; i++) {
+    try { return await pedir(); } catch (e) {
+      if (i === 3) throw e;
+      await new Promise((listo) => setTimeout(listo, i * 5000));
+    }
+  }
+}
+
 async function capa(n, campos, mas = '') {
   const r = await fetch(`${BASE}/${n}/query?where=1%3D1&outFields=${campos}&f=json${mas}`, { signal: AbortSignal.timeout(60_000) });
   if (!r.ok) throw new Error(`La capa ${n} respondió ${r.status}`);
@@ -21,9 +36,9 @@ async function capa(n, campos, mas = '') {
 }
 
 const [zonas, cais] = await Promise.all([
-  capa(25, 'PCUCODIGO,PCUNOMCAI,PCUTELEFON,PCUFECHA_C', '&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=5'),
-  capa(22, 'CAINOMBRE,CAIDIR_SIT,CAITELEFON,CAILATITUD,CAILONGITU', '&returnGeometry=false'),
-]);
+  insistir(() => capa(25, 'PCUCODIGO,PCUNOMCAI,PCUTELEFON,PCUFECHA_C', '&outSR=4326&maxAllowableOffset=0.0001&geometryPrecision=5')),
+  insistir(() => capa(22, 'CAINOMBRE,CAIDIR_SIT,CAITELEFON,CAILATITUD,CAILONGITU', '&returnGeometry=false')),
+]).catch((e) => parar(`La página oficial no respondió: ${e.message}${e.cause ? ` (${e.cause.code ?? ''} ${e.cause.message ?? ''})` : ''}`));
 const orden = (a, b) => (a[0] < b[0] ? -1 : 1);
 const datos = {
   date: dia(Math.max(...zonas.map((z) => z.attributes.PCUFECHA_C))),
@@ -33,8 +48,7 @@ const datos = {
 // Ante un dato raro es mejor quedarse con lo anterior que publicar un número equivocado.
 const malos = [...datos.zones, ...datos.posts].filter((x) => !x[0] || !/^(3\d{9}|60\d{8})$/.test(x[2]));
 if (datos.zones.length < 500 || datos.posts.length < 120 || malos.length) {
-  console.error(`No se cambió nada: ${datos.zones.length} cuadrantes, ${datos.posts.length} CAI y ${malos.length} sin un teléfono válido. ${malos.slice(0, 5).map((x) => x[0]).join(', ')}`);
-  process.exit(1);
+  parar(`No se cambió nada: ${datos.zones.length} cuadrantes, ${datos.posts.length} CAI y ${malos.length} sin un teléfono válido. ${malos.slice(0, 5).map((x) => x[0]).join(', ')}`);
 }
 const antes = existsSync(ARCHIVO) ? JSON.parse(readFileSync(ARCHIVO, 'utf8')) : null;
 if (antes && JSON.stringify([antes.date, antes.zones, antes.posts]) === JSON.stringify([datos.date, datos.zones, datos.posts])) console.log('Los cuadrantes no cambiaron.');
