@@ -1,0 +1,90 @@
+{
+  "nombre": "Pasto",
+  "sitio": "https://www.pasto.gov.co",
+  "vehiculos": [
+    "carro",
+    "camioneta",
+    "moto"
+  ],
+  "exentos": [
+    "electrica"
+  ],
+  "exentosPorMotor": [
+    "electrico",
+    "hibrido",
+    "gas"
+  ],
+  "nota": "En fin de año y Carnaval ninguna moto circula en algunas fechas: míralas en los días de abajo. La rotación avanza cada semana.",
+  "horario": "7:30 a. m. a 7:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-12-21",
+      "hasta": "2027-03-20",
+      "ciclo": [
+        "45",
+        "67",
+        "89",
+        "01",
+        "23"
+      ],
+      "sabados": {
+        "desde": "2027-01-16",
+        "comoElLunes": true
+      },
+      "especiales": [
+        {
+          "desde": "2026-12-31",
+          "hasta": "2026-12-31",
+          "vehiculos": [
+            "moto"
+          ],
+          "digitos": "23",
+          "horario": "7:30 a. m. a 4:00 a. m."
+        },
+        {
+          "desde": "2026-12-31",
+          "hasta": "2026-12-31",
+          "vehiculos": [
+            "moto"
+          ],
+          "digitos": "0123456789",
+          "horario": "7:00 p. m. a 4:00 a. m."
+        },
+        {
+          "desde": "2027-01-01",
+          "hasta": "2027-01-01",
+          "vehiculos": [
+            "moto"
+          ],
+          "digitos": "0123456789",
+          "horario": "12:00 a. m. a 4:00 a. m. del día siguiente"
+        },
+        {
+          "desde": "2027-01-04",
+          "hasta": "2027-01-06",
+          "vehiculos": [
+            "moto"
+          ],
+          "digitos": "0123456789",
+          "horario": "6:00 a. m. a 4:00 a. m., sin pausa hasta el 7 de enero"
+        }
+      ],
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "El Contraste, Decreto 0243 de 2026",
+          "enlace": "https://www.elcontraste.co/noticia/pico-placa-pasto-sabados-diciembre-2026/"
+        },
+        {
+          "nombre": "Página 10, sábados desde el 16 de enero",
+          "enlace": "https://pagina10.com/web/pico-y-placa-de-los-sabados-en-pasto-arrancara-el-16-de-enero-de-2027/"
+        },
+        {
+          "nombre": "pyphoy, ciclos y Decreto 0249 para motos",
+          "enlace": "https://www.pyphoy.com/pasto/motos"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,13 @@
     "moto",
     "electrica"
   ],
+  "exentosPorMotor": [
+    "electrico",
+    "hibrido"
+  ],
+  "porConfirmarMotor": [
+    "gas"
+  ],
   "horario": "6:00 a. m. a 7:00 p. m.",
   "periodos": [
     {
@@ -27,6 +34,10 @@
         {
           "nombre": "Alcaldía de Cali, segundo semestre de 2026",
           "enlace": "https://www.cali.gov.co/movilidad/publicaciones/193096/pico-y-placa-rota-en-cali-para-el-segundo-semestre-de-2026-nueva-medida-rige-desde-el-1-de-julio/"
+        },
+        {
+          "nombre": "El País, exentos de la rotación de julio",
+          "enlace": "https://www.elpais.com.co/cali/ojo-pico-y-placa-en-cali-este-viernes-3-de-julio-del-2026-revise-la-normativa-0240.html"
         }
       ]
     },

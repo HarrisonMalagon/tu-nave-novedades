@@ -9,6 +9,14 @@
     "moto",
     "electrica"
   ],
+  "exentosPorMotor": [
+    "electrico"
+  ],
+  "porConfirmarMotor": [
+    "hibrido",
+    "gas"
+  ],
+  "nota": "",
   "horario": "6:00 a. m. a 7:00 p. m.",
   "periodos": [
     {

@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
 const VEHICULOS = ['moto', 'carro', 'camioneta', 'camion', 'bus', 'electrica', 'otro'];
+const MOTORES = ['electrico', 'hibrido', 'gas'];
 const AVISAR_ANTES = 10;
 const GRUPOS = { emergencia: 'emergency', carretera: 'road', apoyo: 'support' };
 /** Los teléfonos se vuelven a revisar cada seis meses. */
@@ -30,6 +31,24 @@ const esId = (x) => /^[a-z0-9-]{1,60}$/.test(x);
 const hoyEnColombia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
 const masDias = (dia, n) => new Date(Date.parse(dia) + n * 86_400_000).toISOString().slice(0, 10);
 
+const esHorario = (x) => typeof x === 'string' && x.length <= 80 && /^\d{1,2}:\d{2} [ap]\. m\. a \d{1,2}:\d{2} [ap]\. m\./.test(x);
+const diaDeSemana = (dia) => new Date(`${dia}T00:00:00Z`).getUTCDay();
+/** Los sábados y las rotaciones por semana viajan ya calculados, día por día: la app no tiene que conocer cada manera de rotar. */
+function calculados(p) {
+  const dias = [];
+  const semana = (dia) => Math.floor((Date.parse(dia) - Date.parse(masDias(p.desde, 1 - diaDeSemana(p.desde)))) / (7 * 86_400_000));
+  const turno = (dia, n) => p.ciclo[(semana(dia) + n) % p.ciclo.length];
+  for (let dia = p.desde; dia <= p.hasta; dia = masDias(dia, 1)) {
+    const n = diaDeSemana(dia);
+    if (p.ciclo && n > 0 && n < 6) dias.push({ from: dia, to: dia, digits: turno(dia, n - 1) });
+    if (p.sabados && n === 6 && dia >= p.sabados.desde) {
+      const digits = p.sabados.comoElLunes ? turno(dia, 0) : p.sabados.turnos[Math.round((Date.parse(dia) - Date.parse(p.sabados.desde)) / (7 * 86_400_000)) % p.sabados.turnos.length];
+      dias.push({ from: dia, to: dia, digits, ...(p.sabados.horario && { hours: p.sabados.horario }) });
+    }
+  }
+  return dias;
+}
+
 function ciudadDePico(id, c, mal) {
   if (!c.nombre) mal('falta «nombre»');
   if (!esEnlace(c.sitio)) mal('«sitio» debe ser la página oficial, con https://');
@@ -38,7 +57,8 @@ function ciudadDePico(id, c, mal) {
   const listos = [];
   periodos.forEach((x, i) => {
     // Un periodo puede cambiar el horario o los vehículos de la ciudad.
-    const p = { vehiculos: c.vehiculos, exentos: c.exentos ?? [], horario: c.horario, primerNumero: c.primerNumero ?? [], ...x };
+    const p = { vehiculos: c.vehiculos, exentos: c.exentos ?? [], horario: c.horario, primerNumero: c.primerNumero ?? [], exentosPorMotor: c.exentosPorMotor ?? [], porConfirmarMotor: c.porConfirmarMotor ?? [], horarioPorVehiculo: c.horarioPorVehiculo ?? {}, nota: c.nota ?? '', ...x };
+    if (p.ciclo) p.digitos = { lunes: '', martes: '', miercoles: '', jueves: '', viernes: '' };
     const no = (texto) => mal(`periodo ${i + 1} (${x.desde ?? 'sin fecha'}): ${texto}`);
     if (typeof x.confirmado !== 'boolean') return no('«confirmado» debe ser true o false');
     if (!x.confirmado) return; // Solo anunciado: queda anotado aquí y no llega a la app.
@@ -48,9 +68,15 @@ function ciudadDePico(id, c, mal) {
     const porFecha = typeof p.digitos?.impar === 'string' && typeof p.digitos?.par === 'string';
     if (!porDia && !porFecha) no(`«digitos» lleva ${DIAS.join(', ')}; o impar y par`);
     else if (!Object.values(p.digitos).every((d) => /^\d{0,10}$/.test(d))) no('los dígitos van juntos, como "12"');
-    if (typeof p.horario !== 'string' || !/^\d{1,2}:\d{2} [ap]\. m\. a \d{1,2}:\d{2} [ap]\. m\./.test(p.horario)) no('«horario» va como "6:00 a. m. a 7:00 p. m."');
+    if (!esHorario(p.horario) || !Object.entries(p.horarioPorVehiculo).every(([v, h]) => VEHICULOS.includes(v) && esHorario(h))) no('«horario» va como "6:00 a. m. a 7:00 p. m."');
     for (const k of ['vehiculos', 'exentos', 'primerNumero']) if (!Array.isArray(p[k]) || !p[k].every((v) => VEHICULOS.includes(v))) no(`«${k}» solo admite: ${VEHICULOS.join(', ')}`);
-    if (!p.vehiculos?.length) no('falta «vehiculos»');
+    if (!p.vehiculos?.length && !p.exentos.length) no('falta «vehiculos»');
+    for (const k of ['exentosPorMotor', 'porConfirmarMotor']) if (!Array.isArray(p[k]) || !p[k].every((v) => MOTORES.includes(v))) no(`«${k}» solo admite: ${MOTORES.join(', ')}`);
+    const turnos = (x) => Array.isArray(x) && x.length > 0 && x.every((d) => /^\d{0,10}$/.test(d));
+    if (p.ciclo && !turnos(p.ciclo)) no('«ciclo» lleva los dígitos de la primera semana, como ["45", "67", "89", "01", "23"]');
+    const s = p.sabados;
+    if (s && (!esFecha(s.desde) || diaDeSemana(s.desde) !== 6 || (s.horario && !esHorario(s.horario)) || (s.comoElLunes ? !p.ciclo : !turnos(s.turnos)))) no('«sabados» lleva «desde» (un sábado) y «turnos», o «comoElLunes» si hay «ciclo»');
+    if (!(p.especiales ?? []).every((e) => esFecha(e.desde) && esFecha(e.hasta) && e.desde <= e.hasta && /^\d{1,10}$/.test(e.digitos) && (!e.horario || esHorario(e.horario)) && (e.vehiculos ?? []).every((v) => VEHICULOS.includes(v)))) no('«especiales» lleva «desde», «hasta» y «digitos» en cada una');
     const pausas = p.suspendido ?? [];
     if (!pausas.every((s) => esFecha(s.desde) && esFecha(s.hasta) && s.desde <= s.hasta)) no('«suspendido» lleva «desde» y «hasta» en cada pausa');
     if (!Array.isArray(p.fuentes) || !p.fuentes.length || !p.fuentes.every((f) => f.nombre && esEnlace(f.enlace))) no('«fuentes» necesita al menos una, con «nombre» y «enlace» https://');
@@ -58,7 +84,11 @@ function ciudadDePico(id, c, mal) {
   });
   listos.sort((a, b) => (a.desde < b.desde ? -1 : 1));
   listos.forEach((p, i) => { if (i && p.desde <= listos[i - 1].hasta) mal(`el periodo que empieza el ${p.desde} se cruza con el anterior`); });
+  if (mal.hay()) return [];
   return listos.map((p) => ({
+    ...(p.exentosPorMotor.length && { exemptPower: p.exentosPorMotor }), ...(p.porConfirmarMotor.length && { unsurePower: p.porConfirmarMotor }), ...(p.nota && { note: p.nota }),
+    ...(Object.keys(p.horarioPorVehiculo).length && { hoursBy: p.horarioPorVehiculo }),
+    ...((p.especiales || p.ciclo || p.sabados) && { special: [...(p.especiales ?? []).map((e) => ({ from: e.desde, to: e.hasta, digits: e.digitos, always: true, ...(e.vehiculos && { types: e.vehiculos }), ...(e.horario && { hours: e.horario }) })), ...calculados(p)] }),
     id, name: c.nombre, types: p.vehiculos, exemptTypes: p.exentos, hours: p.horario, from: p.desde, until: p.hasta,
     paused: (p.suspendido ?? []).map((s) => ({ from: s.desde, to: s.hasta })),
     digits: DIAS.every((d) => typeof p.digitos?.[d] === 'string') ? { week: DIAS.map((d) => p.digitos[d]) } : { odd: p.digitos?.impar, even: p.digitos?.par },
@@ -96,6 +126,23 @@ function festivos({ id, d, mal }) {
   return { country: id, updated: d.revisado, sources: (d.fuentes ?? []).map((f) => ({ name: f.nombre, link: f.enlace })), days };
 }
 
+/** El día sin carro y sin moto: solo fechas que ya tienen decreto o norma. */
+function diaSinCarro({ id, d, mal }) {
+  const horario = (x) => typeof x === 'string' && /^\d{1,2}:\d{2} [ap]\. m\. a \d{1,2}:\d{2} [ap]\. m\.$/.test(x);
+  if (!d.nombre) mal('falta «nombre»');
+  if (!Array.isArray(d.vehiculos) || !d.vehiculos.length || !d.vehiculos.every((v) => VEHICULOS.includes(v))) mal(`«vehiculos» solo admite: ${VEHICULOS.join(', ')}`);
+  if (!(d.exentosPorMotor ?? []).every((v) => MOTORES.includes(v))) mal(`«exentosPorMotor» solo admite: ${MOTORES.join(', ')}`);
+  if (!horario(d.horario)) mal('«horario» va como "5:00 a. m. a 9:00 p. m."');
+  if (!esFecha(d.revisado)) mal('falta «revisado», el día en que se miraron las fuentes');
+  if (!Array.isArray(d.fuentes) || !d.fuentes.length || !d.fuentes.every((f) => f.nombre && esEnlace(f.enlace))) mal('«fuentes» necesita al menos una, con «nombre» y «enlace» https://');
+  const dias = Array.isArray(d.dias) ? d.dias : [];
+  if (!dias.length || !dias.every((x) => esFecha(x.fecha) && (x.horario === undefined || horario(x.horario)))) mal('«dias» lleva «fecha» como 2027-02-04, y «horario» solo si ese día es distinto');
+  return {
+    city: id, name: d.nombre, types: d.vehiculos, days: dias.map((x) => ({ date: x.fecha, hours: x.horario ?? d.horario })).sort((a, b) => (a.date < b.date ? -1 : 1)),
+    allowedPower: d.exentosPorMotor ?? [], allowed: d.si ?? '', denied: d.no ?? '', note: d.nota ?? '', checked: d.revisado, sources: (d.fuentes ?? []).map((f) => ({ name: f.nombre, link: f.enlace })),
+  };
+}
+
 /** Lee datos/ completo. `problemas` dice qué archivo corregir; `ciudades` trae los periodos de cada una. */
 export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
   const problemas = [];
@@ -108,7 +155,8 @@ export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
       const id = f.slice(0, -5);
       if (!esId(id)) problemas.push(`datos/${carpeta}/${f}: el nombre lleva solo minúsculas, números y guiones`);
       const d = abrir(`${carpeta}/${f}`);
-      return d ? [{ id, d, mal: (texto) => problemas.push(`datos/${carpeta}/${f}: ${texto}`) }] : [];
+      const antes = problemas.length;
+      return d ? [{ id, d, mal: Object.assign((texto) => problemas.push(`datos/${carpeta}/${f}: ${texto}`), { hay: () => problemas.length > antes }) }] : [];
     });
   };
   const data = { format: 'tu-nave-canal', version: 1, updated: '' };
@@ -142,6 +190,8 @@ export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
   if (phones.length) data.phones = phones;
   const holidays = archivos('festivos').map(festivos);
   if (holidays.length) data.holidays = holidays;
+  const sinCarro = archivos('dia-sin-carro').map(diaSinCarro);
+  if (sinCarro.length) data.carFree = { updated: sinCarro.map((c) => String(c.checked)).sort().at(-1), cities: sinCarro };
   // Los cuadrantes pesan: aquí solo va cuándo cambiaron, y la app baja el de su ciudad si le falta.
   const zonas = join(raiz, 'cuadrantes');
   const patrols = (existsSync(zonas) ? readdirSync(zonas) : []).filter((f) => f.endsWith('.json')).sort().map((f) => ({ city: f.slice(0, -5), ...JSON.parse(readFileSync(join(zonas, f), 'utf8')) }));
@@ -164,6 +214,10 @@ export function armar(data, raiz = RAIZ, hoy = hoyEnColombia()) {
   for (const h of data.holidays ?? []) {
     const previo = antes.holidays?.find((x) => x.country === h.country);
     h.updated = [h.updated, igual([previo?.days, previo?.sources], [h.days, h.sources]) ? previo.updated : hoy].sort().at(-1);
+  }
+  if (data.carFree) {
+    const mismas = igual(antes.carFree?.cities, data.carFree.cities);
+    data.carFree.updated = [data.carFree.updated, mismas ? antes.carFree.updated : hoy].sort().at(-1);
   }
   for (const p of data.phones ?? []) {
     const previo = antes.phones?.find((x) => x.country === p.country);
@@ -189,9 +243,16 @@ export function borrar(carpeta, id, raiz = RAIZ) {
 }
 
 /** Lo que hay que actualizar pronto, para el aviso de GitHub. Vacío si no hay nada. */
-export function porVencer(ciudades, hoy = hoyEnColombia(), phones = [], cuadrantes = []) {
+export function porVencer(ciudades, hoy = hoyEnColombia(), phones = [], cuadrantes = [], sinCarro = []) {
   const viejos = phones.filter((p) => masDias(p.updated, REPASAR) <= hoy).map((p) => `- **Teléfonos útiles**: se revisaron el ${p.updated}. Carpeta: \`datos/telefonos/${p.country}/\`. Abre cada fuente y cambia «revisado».`);
   for (const c of cuadrantes) if (!c.checked || masDias(c.checked, REPASAR_CUADRANTES) <= hoy) viejos.push(`- **Cuadrantes de ${c.city}**: se revisaron el ${c.checked}. En un computador: \`node herramientas/cuadrantes.mjs\`, luego \`node herramientas/armar.mjs\`, y se sube el cambio.`);
+  for (const c of sinCarro) {
+    const donde = `Archivo: \`datos/dia-sin-carro/${c.city}.json\`.`;
+    const sigue = c.days.find((x) => x.date >= hoy);
+    if (!sigue) viejos.push(`- **Día sin carro en ${c.name}**: falta la próxima fecha. ${donde}`);
+    // Las alcaldías las mueven a última hora: se confirma otra vez cuando ya está cerca.
+    else if (masDias(sigue.date, -AVISAR_ANTES) <= hoy && c.checked < masDias(sigue.date, -AVISAR_ANTES)) viejos.push(`- **Día sin carro en ${c.name}**: es el ${sigue.date}. Confirma que sigue en pie y cambia «revisado». ${donde}`);
+  }
   return [...ciudades.flatMap((c) => {
     const fin = c.periodos.at(-1)?.until;
     if (fin && fin > masDias(hoy, AVISAR_ANTES)) return [];
@@ -207,7 +268,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   if (process.argv.includes('--vence')) {
-    const texto = porVencer(ciudades, undefined, data.phones, cuadrantes);
+    const texto = porVencer(ciudades, undefined, data.phones, cuadrantes, data.carFree?.cities);
     if (texto) console.log(texto);
   } else if (process.argv.includes('--revisar')) console.log('Todo está bien escrito.');
   else console.log(armar(data) ? 'Listo: tunave.json actualizado.' : 'Nada cambió.');

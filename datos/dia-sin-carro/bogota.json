@@ -1,0 +1,15 @@
+{
+  "nombre": "Bogotá",
+  "vehiculos": ["carro", "camioneta", "moto"],
+  "exentosPorMotor": ["electrico"],
+  "horario": "5:00 a. m. a 9:00 p. m.",
+  "dias": [{ "fecha": "2027-02-04" }],
+  "si": "Eléctricos, domicilios y mensajería en moto, vigilancia, emergencias, transporte escolar y de personas con discapacidad, entre otros.",
+  "no": "Híbridos, a gas y con permiso de Pico y Placa Solidario.",
+  "nota": "Es cada primer jueves de febrero. El horario y las excepciones son los de 2026: la Alcaldía los confirma en enero.",
+  "revisado": "2026-12-26",
+  "fuentes": [
+    { "nombre": "Secretaría de Movilidad, jornada de 2026", "enlace": "https://www.movilidadbogota.gov.co/conozca-detalles-de-lo-que-sera-la-jornada-de-dia-sin-carro-y-sin-moto-2026" },
+    { "nombre": "Alcaldía de Bogotá, quiénes pueden circular", "enlace": "https://bogota.gov.co/mi-ciudad/movilidad/transito-motos-de-domicilio-en-dia-sin-carro-y-sin-moto-en-bogota" }
+  ]
+}

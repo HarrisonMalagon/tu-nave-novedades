@@ -1,0 +1,71 @@
+{
+  "nombre": "Bucaramanga",
+  "sitio": "https://transitobucaramanga.gov.co",
+  "vehiculos": [
+    "carro",
+    "camioneta",
+    "moto"
+  ],
+  "exentos": [
+    "electrica"
+  ],
+  "exentosPorMotor": [
+    "electrico",
+    "hibrido"
+  ],
+  "porConfirmarMotor": [
+    "gas"
+  ],
+  "nota": "Vuelve el 12 de enero, con una rotación que aún no se publica. Si tu matrícula es de fuera de Santander, confirma si te rige por día par e impar.",
+  "horario": "6:00 a. m. a 8:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-10-05",
+      "hasta": "2027-01-11",
+      "digitos": {
+        "lunes": "56",
+        "martes": "78",
+        "miercoles": "90",
+        "jueves": "12",
+        "viernes": "34"
+      },
+      "sabados": {
+        "horario": "9:00 a. m. a 1:00 p. m.",
+        "desde": "2026-10-10",
+        "turnos": [
+          "90",
+          "12",
+          "34",
+          "56",
+          "78"
+        ]
+      },
+      "suspendido": [
+        {
+          "desde": "2026-12-28",
+          "hasta": "2027-01-11"
+        }
+      ],
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Dirección de Tránsito, medida de 2026",
+          "enlace": "https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2026/01/130120206-Pico-y-Placa-de-2026-inicia-el-13-de-enero.pdf"
+        },
+        {
+          "nombre": "Dirección de Tránsito, exentos (proyecto de 2025)",
+          "enlace": "https://transitobucaramanga.gov.co/dtb/wp-content/uploads/2025/01/Proyecto-de-Resolucion-PICO-Y-PLACA-2025.pdf"
+        },
+        {
+          "nombre": "El Frente, rotación desde el 5 de octubre",
+          "enlace": "https://elfrente.com.co/bucaramanga-cambia-el-pico-y-placa-desde-el-5-de-octubre/"
+        },
+        {
+          "nombre": "Vanguardia, suspensión de fin de año",
+          "enlace": "https://www.vanguardia.com/area-metropolitana/bucaramanga/2026/12/10/no-habra-pico-y-placa-en-bucaramanga-del-28-de-diciembre-al-11-de-enero-estas-son-las-razones/"
+        }
+      ]
+    }
+  ]
+}

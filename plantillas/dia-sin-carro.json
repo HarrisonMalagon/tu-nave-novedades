@@ -1,0 +1,12 @@
+{
+  "nombre": "Pereira",
+  "vehiculos": ["carro", "camioneta", "moto"],
+  "exentosPorMotor": ["electrico"],
+  "horario": "6:00 a. m. a 7:00 p. m.",
+  "dias": [{ "fecha": "2027-09-22" }],
+  "si": "Servicio público y emergencias.",
+  "no": "",
+  "nota": "",
+  "revisado": "2027-01-05",
+  "fuentes": [{ "nombre": "Decreto 000 de 2027", "enlace": "https://www.pereira.gov.co" }]
+}

@@ -1,0 +1,38 @@
+{
+  "nombre": "Barranquilla",
+  "sitio": "https://www.barranquilla.gov.co",
+  "vehiculos": [],
+  "exentos": [
+    "carro",
+    "camioneta",
+    "moto",
+    "electrica"
+  ],
+  "nota": "No hay pico y placa permanente para particulares. En Carnaval sí suele haber uno temporal para carros: lo confirmamos en enero. Las motos tienen zonas restringidas por otro decreto.",
+  "horario": "6:00 a. m. a 8:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-02-20",
+      "hasta": "2027-01-31",
+      "digitos": {
+        "lunes": "",
+        "martes": "",
+        "miercoles": "",
+        "jueves": "",
+        "viernes": ""
+      },
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Alcaldía de Barranquilla, medida temporal de Carnaval 2026",
+          "enlace": "https://barranquilla.gov.co/mi-barranquilla/pico-y-placa-para-vehiculos-particulares-en-toda-la-ciudad-viernes-sabado-domingo-y-lunes-de-carnaval"
+        },
+        {
+          "nombre": "Alcaldía de Barranquilla, taxis sin pico y placa",
+          "enlace": "https://barranquilla.gov.co/gerencia-ciudad/grandes-noticias-para-nuestros-taxistas-levantamos-el-pico-y-placa-en-barranquilla-alcalde-char"
+        }
+      ]
+    }
+  ]
+}

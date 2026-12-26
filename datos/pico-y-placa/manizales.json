@@ -1,0 +1,59 @@
+{
+  "nombre": "Manizales",
+  "sitio": "https://centrodeinformacion.manizales.gov.co",
+  "vehiculos": [
+    "carro",
+    "camioneta"
+  ],
+  "exentos": [
+    "moto",
+    "electrica"
+  ],
+  "exentosPorMotor": [
+    "electrico"
+  ],
+  "porConfirmarMotor": [
+    "gas"
+  ],
+  "nota": "Los híbridos sí tienen pico y placa. No aplica en las vías nacionales, como la Panamericana.",
+  "horario": "6:00 a. m. a 8:00 p. m.",
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-11-03",
+      "hasta": "2026-12-31",
+      "digitos": {
+        "lunes": "12",
+        "martes": "34",
+        "miercoles": "56",
+        "jueves": "78",
+        "viernes": "90"
+      },
+      "suspendido": [
+        {
+          "desde": "2026-12-07",
+          "hasta": "2026-12-07"
+        },
+        {
+          "desde": "2026-12-24",
+          "hasta": "2026-12-24"
+        },
+        {
+          "desde": "2026-12-31",
+          "hasta": "2026-12-31"
+        }
+      ],
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Alcaldía de Manizales, prórroga hasta el 30 de diciembre",
+          "enlace": "https://centrodeinformacion.manizales.gov.co/pico-y-placa-se-mantendra-en-manizales-hasta-el-30-de-diciembre-para-atender-la-movilidad-de-fin-de-ano/"
+        },
+        {
+          "nombre": "Alcaldía de Manizales, cómo funciona",
+          "enlace": "https://centrodeinformacion.manizales.gov.co/como-funciona-el-pico-y-placa-en-manizales-durante-noviembre-de-2026/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "nombre": "Cali",
+  "vehiculos": ["carro", "camioneta", "moto", "camion"],
+  "exentosPorMotor": ["electrico", "hibrido"],
+  "horario": "6:00 a. m. a 7:00 p. m.",
+  "dias": [{ "fecha": "2027-04-22" }, { "fecha": "2027-09-22" }],
+  "si": "Eléctricos e híbridos registrados así en la licencia de tránsito, servicio público, emergencias, personal de salud, vigilancia y domicilios, entre otros.",
+  "no": "",
+  "nota": "En 2026 la Alcaldía cambió las dos fechas por decreto. Confírmala unos días antes.",
+  "revisado": "2026-12-26",
+  "fuentes": [
+    { "nombre": "Decreto 0673 de 2025, con sus cambios de 2026", "enlace": "https://normagrama.cali.gov.co/compilacion/docs/d_alcacali_0673_2025.htm" },
+    { "nombre": "Alcaldía de Cali, quiénes pueden circular", "enlace": "https://www.cali.gov.co/boletines/publicaciones/189040/manana-es-el-dia-de-la-movilidad-activa-y-sostenible-todo-lo-que-deben-saber-para-esta-jornada/" }
+  ]
+}

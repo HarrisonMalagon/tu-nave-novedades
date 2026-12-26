@@ -1,0 +1,14 @@
+{
+  "nombre": "Pasto",
+  "vehiculos": ["carro", "camioneta", "moto"],
+  "exentosPorMotor": ["electrico", "hibrido"],
+  "horario": "7:00 a. m. a 2:00 p. m.",
+  "dias": [{ "fecha": "2026-12-28" }],
+  "si": "Eléctricos e híbridos, transporte público, taxis, emergencias, alimentos, medicamentos y personas con discapacidad, entre otros.",
+  "no": "",
+  "nota": "Pasto suele hacer tres al año. Las de 2027 todavía no tienen decreto.",
+  "revisado": "2026-12-26",
+  "fuentes": [
+    { "nombre": "Nariño Ahora, Decreto 0084 de 2026", "enlace": "https://narinoahora.com/2026/05/20/pasto-tendra-tres-jornadas-de-dia-sin-carro-y-sin-moto-durante-el-2026-el-proximo-es-el-3-de-junio/" }
+  ]
+}

@@ -9,6 +9,12 @@
   "exentos": [
     "electrica"
   ],
+  "exentosPorMotor": [
+    "electrico",
+    "hibrido",
+    "gas"
+  ],
+  "nota": "La exención es automática si el combustible aparece así en el RUNT.",
   "primerNumero": [
     "moto"
   ],
@@ -33,6 +39,10 @@
       ],
       "revisado": "2026-12-26",
       "fuentes": [
+        {
+          "nombre": "Decreto 1490 de 2026",
+          "enlace": "https://www.medellin.gov.co/es/wp-content/uploads/2022/07/Decreto-1490-de-2026.pdf"
+        },
         {
           "nombre": "Semana, 20 dic 2026",
           "enlace": "https://www.semana.com/nacion/medellin/articulo/alcaldia-de-medellin-levanta-el-pico-y-placa-en-diciembre-desde-cuando-inicia-que-dias-aplica-y-cuando-vuelve-en-enero-de-2027/202632/"

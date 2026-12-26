@@ -1,0 +1,49 @@
+{
+  "nombre": "Cartagena",
+  "sitio": "https://www.cartagena.gov.co",
+  "vehiculos": [
+    "carro",
+    "camioneta",
+    "moto"
+  ],
+  "exentos": [
+    "electrica"
+  ],
+  "exentosPorMotor": [
+    "electrico"
+  ],
+  "porConfirmarMotor": [
+    "hibrido",
+    "gas"
+  ],
+  "nota": "Del 14 de diciembre al 15 de enero, en 13 barrios turísticos la medida es de 24 horas. Las motos no circulan de 11:00 p. m. a 5:00 a. m., sin importar la placa, y tienen restricción en el Centro.",
+  "horario": "7:00 a. m. a 9:00 a. m. y de 6:00 p. m. a 8:00 p. m.",
+  "horarioPorVehiculo": {
+    "moto": "5:00 a. m. a 11:00 p. m."
+  },
+  "periodos": [
+    {
+      "confirmado": true,
+      "desde": "2026-10-05",
+      "hasta": "2027-01-22",
+      "digitos": {
+        "lunes": "12",
+        "martes": "34",
+        "miercoles": "56",
+        "jueves": "78",
+        "viernes": "90"
+      },
+      "revisado": "2026-12-26",
+      "fuentes": [
+        {
+          "nombre": "Alcaldía de Cartagena, rotación desde el 5 de octubre",
+          "enlace": "https://www.cartagena.gov.co/noticias/cambia-rotacion-pico-placa-para-motos-vehiculos-particulares-cartagena-0"
+        },
+        {
+          "nombre": "Alcaldía de Cartagena, medidas de fin de año",
+          "enlace": "https://www.cartagena.gov.co/noticias/cartagena-implementara-medidas-movilidad-durante-temporada-turistica-fin-ano-conozca-cuales-son"
+        }
+      ]
+    }
+  ]
+}
