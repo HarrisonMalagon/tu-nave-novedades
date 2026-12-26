@@ -1,6 +1,7 @@
 // Trae los cuadrantes de policía y los CAI de Bogotá desde los datos abiertos de la Secretaría de Seguridad.
 //   node herramientas/cuadrantes.mjs
-// Escribe cuadrantes/bogota.json solo si algo cambió y todo viene completo.
+// Se corre desde un computador en Colombia: la página no le responde a GitHub.
+// Si algo viene incompleto, no cambia nada. `checked` es el día en que se revisó; `updated`, cuándo cambiaron los datos.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,9 +13,8 @@ const celular = (s) => limpio(s).replace(/\D/g, '');
 const titulo = (s) => limpio(s).toLowerCase().replace(/(^|[ .(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 const dia = (ms) => new Date(ms).toISOString().slice(0, 10);
 
-/** En GitHub, el motivo queda visible en la página de la ejecución. */
 function parar(motivo) {
-  console.error(process.env.GITHUB_ACTIONS ? `::error::${motivo}` : motivo);
+  console.error(motivo);
   process.exit(1);
 }
 /** La página oficial a veces no responde a la primera. */
@@ -51,13 +51,11 @@ if (datos.zones.length < 500 || datos.posts.length < 120 || malos.length) {
   parar(`No se cambió nada: ${datos.zones.length} cuadrantes, ${datos.posts.length} CAI y ${malos.length} sin un teléfono válido. ${malos.slice(0, 5).map((x) => x[0]).join(', ')}`);
 }
 const antes = existsSync(ARCHIVO) ? JSON.parse(readFileSync(ARCHIVO, 'utf8')) : null;
-if (antes && JSON.stringify([antes.date, antes.zones, antes.posts]) === JSON.stringify([datos.date, datos.zones, datos.posts])) console.log('Los cuadrantes no cambiaron.');
-else {
-  mkdirSync(dirname(ARCHIVO), { recursive: true });
-  writeFileSync(ARCHIVO, `${JSON.stringify({
-    format: 'tu-nave-cuadrantes', version: 1, city: 'bogota', updated: new Date().toISOString(), date: datos.date,
-    source: { name: 'Secretaría de Seguridad de Bogotá y Policía Nacional', link: 'https://datosabiertos.bogota.gov.co/dataset/cuadrantes-de-policia-bogota-d-c', license: 'CC BY-SA 4.0' },
-    zones: datos.zones, posts: datos.posts,
-  })}\n`);
-  console.log(`Listo: ${datos.zones.length} cuadrantes y ${datos.posts.length} CAI, con fecha ${datos.date}.`);
-}
+const iguales = antes && JSON.stringify([antes.date, antes.zones, antes.posts]) === JSON.stringify([datos.date, datos.zones, datos.posts]);
+mkdirSync(dirname(ARCHIVO), { recursive: true });
+writeFileSync(ARCHIVO, `${JSON.stringify({
+  format: 'tu-nave-cuadrantes', version: 1, city: 'bogota', updated: iguales ? antes.updated : new Date().toISOString(), checked: dia(Date.now()), date: datos.date,
+  source: { name: 'Secretaría de Seguridad de Bogotá y Policía Nacional', link: 'https://datosabiertos.bogota.gov.co/dataset/cuadrantes-de-policia-bogota-d-c', license: 'CC BY-SA 4.0' },
+  zones: datos.zones, posts: datos.posts,
+})}\n`);
+console.log(iguales ? 'Revisados: los cuadrantes no cambiaron.' : `Listo: ${datos.zones.length} cuadrantes y ${datos.posts.length} CAI, con fecha ${datos.date}.`);

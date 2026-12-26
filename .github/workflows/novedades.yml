@@ -28,9 +28,6 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v5
-      - name: Traer los cuadrantes de Bogotá
-        continue-on-error: true # si la página oficial falla, se conserva lo anterior
-        run: node herramientas/cuadrantes.mjs
       - name: Armar tunave.json
         run: node herramientas/armar.mjs
       - name: Guardarlo si cambió

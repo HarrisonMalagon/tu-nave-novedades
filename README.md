@@ -14,7 +14,7 @@ Datos públicos que la app Tu Nave descarga sola: pico y placa, teléfonos útil
 | `datos/aliados/` | Talleres y tiendas con beneficios |
 | `datos/clubes/` y `datos/rodadas/` | Clubes y sus salidas |
 | `datos/fondos-de-ciudad/` | Dibujos para el fondo del garaje |
-| `cuadrantes/` | Cuadrantes de policía y CAI de Bogotá. **Se trae solo cada día: no lo edites** |
+| `cuadrantes/` | Cuadrantes de policía y CAI de Bogotá. Los trae `herramientas/cuadrantes.mjs`: no lo edites |
 | `plantillas/` | Ejemplos para copiar. No llegan a la app |
 | `herramientas/` | Lo que revisa y une los archivos |
 | `tunave.json` | Lo que descarga la app. **Se arma solo: no lo edites** |
@@ -56,6 +56,17 @@ Otro país es otra carpeta, con su código de dos letras: `datos/telefonos/ec/`.
 ## Agregar otra cosa
 
 Copia una plantilla en su carpeta de `datos/` y ponle un nombre corto, en minúsculas y con guiones, como `taller-el-piston.json`. Las ciudades van igual: `cali`, `bogota`.
+
+## Actualizar los cuadrantes
+
+Desde un computador en Colombia, porque la página oficial no le responde a GitHub:
+
+```
+node herramientas/cuadrantes.mjs
+node herramientas/armar.mjs
+```
+
+Cada tres meses se abre un aviso para hacerlo.
 
 ## Fuentes con licencia
 

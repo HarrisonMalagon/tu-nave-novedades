@@ -13,6 +13,7 @@ const AVISAR_ANTES = 10;
 const GRUPOS = { emergencia: 'emergency', carretera: 'road', apoyo: 'support' };
 /** Los teléfonos se vuelven a revisar cada seis meses. */
 const REPASAR = 180;
+const REPASAR_CUADRANTES = 90;
 
 /** Cómo se llama cada dato aquí y en tunave.json. El nombre del archivo es el id. */
 export const CARPETAS = {
@@ -126,11 +127,11 @@ export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
   if (phones.length) data.phones = phones;
   // Los cuadrantes pesan: aquí solo va cuándo cambiaron, y la app baja el de su ciudad si le falta.
   const zonas = join(raiz, 'cuadrantes');
-  const patrols = (existsSync(zonas) ? readdirSync(zonas) : []).filter((f) => f.endsWith('.json')).sort().map((f) => ({ city: f.slice(0, -5), updated: JSON.parse(readFileSync(join(zonas, f), 'utf8')).updated }));
-  if (patrols.length) data.patrols = patrols;
+  const patrols = (existsSync(zonas) ? readdirSync(zonas) : []).filter((f) => f.endsWith('.json')).sort().map((f) => ({ city: f.slice(0, -5), ...JSON.parse(readFileSync(join(zonas, f), 'utf8')) }));
+  if (patrols.length) data.patrols = patrols.map(({ city, updated }) => ({ city, updated }));
   if (existsSync(join(raiz, 'datos', 'camaras.json'))) data.cameras = abrir('camaras.json');
   if (existsSync(join(raiz, 'datos', 'contacto.json'))) data.contact = abrir('contacto.json')?.enlace;
-  return { data, problemas, ciudades };
+  return { data, problemas, ciudades, cuadrantes: patrols.map(({ city, checked }) => ({ city, checked })) };
 }
 
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -167,8 +168,9 @@ export function borrar(carpeta, id, raiz = RAIZ) {
 }
 
 /** Lo que hay que actualizar pronto, para el aviso de GitHub. Vacío si no hay nada. */
-export function porVencer(ciudades, hoy = hoyEnColombia(), phones = []) {
+export function porVencer(ciudades, hoy = hoyEnColombia(), phones = [], cuadrantes = []) {
   const viejos = phones.filter((p) => masDias(p.updated, REPASAR) <= hoy).map((p) => `- **Teléfonos útiles**: se revisaron el ${p.updated}. Carpeta: \`datos/telefonos/${p.country}/\`. Abre cada fuente y cambia «revisado».`);
+  for (const c of cuadrantes) if (!c.checked || masDias(c.checked, REPASAR_CUADRANTES) <= hoy) viejos.push(`- **Cuadrantes de ${c.city}**: se revisaron el ${c.checked}. En un computador: \`node herramientas/cuadrantes.mjs\`, luego \`node herramientas/armar.mjs\`, y se sube el cambio.`);
   return [...ciudades.flatMap((c) => {
     const fin = c.periodos.at(-1)?.until;
     if (fin && fin > masDias(hoy, AVISAR_ANTES)) return [];
@@ -178,13 +180,13 @@ export function porVencer(ciudades, hoy = hoyEnColombia(), phones = []) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { data, problemas, ciudades } = leer();
+  const { data, problemas, ciudades, cuadrantes } = leer();
   if (problemas.length) {
     console.error(`Hay que corregir:\n- ${problemas.join('\n- ')}\n\nNo se cambió tunave.json.`);
     process.exit(1);
   }
   if (process.argv.includes('--vence')) {
-    const texto = porVencer(ciudades, undefined, data.phones);
+    const texto = porVencer(ciudades, undefined, data.phones, cuadrantes);
     if (texto) console.log(texto);
   } else if (process.argv.includes('--revisar')) console.log('Todo está bien escrito.');
   else console.log(armar(data) ? 'Listo: tunave.json actualizado.' : 'Nada cambió.');
