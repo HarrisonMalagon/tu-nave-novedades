@@ -25,14 +25,14 @@
       "revisado": "2026-12-26",
       "fuentes": [
         {
-          "nombre": "Occidente, 24 dic 2026",
-          "enlace": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+          "nombre": "Alcaldía de Cali, segundo semestre de 2026",
+          "enlace": "https://www.cali.gov.co/movilidad/publicaciones/193096/pico-y-placa-rota-en-cali-para-el-segundo-semestre-de-2026-nueva-medida-rige-desde-el-1-de-julio/"
         }
       ]
     },
     {
       "confirmado": false,
-      "nota": "Anunciado sin decreto. Falta la fecha exacta de inicio y de fin, y si habrá una semana pedagógica.",
+      "nota": "Sin decreto al 26 de diciembre de 2026. La prensa cita a Movilidad: semana pedagógica del 4 al 8 de enero y multas desde el 12. Falta la fecha de inicio exacta y la de fin.",
       "desde": "2027-01-01",
       "hasta": "",
       "digitos": {
@@ -46,6 +46,10 @@
         {
           "nombre": "Occidente, 24 dic 2026",
           "enlace": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+        },
+        {
+          "nombre": "Pulzo, 23 dic 2026",
+          "enlace": "https://www.pulzo.com/nacion/pico-y-placa-cali-2027-nuevos-dias-de-restriccion-rotacion-y-horarios-confirmados-PP5387283A"
         }
       ]
     }
