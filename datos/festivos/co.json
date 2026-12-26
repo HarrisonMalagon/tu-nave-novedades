@@ -1,0 +1,28 @@
+{
+  "revisado": "2026-12-26",
+  "fuentes": [
+    { "nombre": "Ley 51 de 1983, Función Pública", "enlace": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4954" },
+    { "nombre": "Ley 2578 de 2026, Ministerio del Interior", "enlace": "https://www.mininterior.gov.co/noticias/gobierno-sanciona-ley-que-convierte-el-9-de-julio-en-nuevo-festivo-nacional/" }
+  ],
+  "festivos": [
+    { "nombre": "Año Nuevo", "dia": "01-01" },
+    { "nombre": "Reyes Magos", "dia": "01-06", "alLunes": true },
+    { "nombre": "San José", "dia": "03-19", "alLunes": true },
+    { "nombre": "Jueves Santo", "pascua": -3 },
+    { "nombre": "Viernes Santo", "pascua": -2 },
+    { "nombre": "Día del Trabajo", "dia": "05-01" },
+    { "nombre": "Ascensión del Señor", "pascua": 39, "alLunes": true },
+    { "nombre": "Corpus Christi", "pascua": 60, "alLunes": true },
+    { "nombre": "Sagrado Corazón", "pascua": 68, "alLunes": true },
+    { "nombre": "San Pedro y San Pablo", "dia": "06-29", "alLunes": true },
+    { "nombre": "Virgen de Chiquinquirá", "dia": "07-09", "alLunes": true, "desde": 2026 },
+    { "nombre": "Día de la Independencia", "dia": "07-20" },
+    { "nombre": "Batalla de Boyacá", "dia": "08-07" },
+    { "nombre": "Asunción de la Virgen", "dia": "08-15", "alLunes": true },
+    { "nombre": "Día de la Raza", "dia": "10-12", "alLunes": true },
+    { "nombre": "Todos los Santos", "dia": "11-01", "alLunes": true },
+    { "nombre": "Independencia de Cartagena", "dia": "11-11", "alLunes": true },
+    { "nombre": "Inmaculada Concepción", "dia": "12-08" },
+    { "nombre": "Navidad", "dia": "12-25" }
+  ]
+}

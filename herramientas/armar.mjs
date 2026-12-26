@@ -81,6 +81,21 @@ function telefonos(archivo, mal) {
   });
 }
 
+/** Cada festivo es una regla y no una fecha: la app calcula el año que necesite. */
+function festivos({ id, d, mal }) {
+  if (!esFecha(d.revisado)) mal('falta «revisado», el día en que se miraron las fuentes');
+  if (!Array.isArray(d.fuentes) || !d.fuentes.length || !d.fuentes.every((f) => f.nombre && esEnlace(f.enlace))) mal('«fuentes» necesita la ley, con «nombre» y «enlace» https://');
+  if (!Array.isArray(d.festivos) || !d.festivos.length) mal('falta «festivos»');
+  const days = (d.festivos ?? []).map((f, i) => {
+    const no = (texto) => mal(`festivo ${i + 1} (${f.nombre ?? 'sin nombre'}): ${texto}`);
+    if (!f.nombre) no('falta «nombre»');
+    if (f.dia ? !esFecha(`2024-${f.dia}`) || f.dia === '02-29' : !Number.isInteger(f.pascua)) no('lleva «dia» como "07-20", o «pascua» con los días desde el Domingo de Pascua');
+    for (const k of ['desde', 'hasta']) if (f[k] !== undefined && !Number.isInteger(f[k])) no(`«${k}» es un año, como 2026`);
+    return { name: f.nombre, day: f.dia ?? null, easter: f.dia ? null : f.pascua, toMonday: f.alLunes === true, from: f.desde ?? null, to: f.hasta ?? null };
+  });
+  return { country: id, updated: d.revisado, sources: (d.fuentes ?? []).map((f) => ({ name: f.nombre, link: f.enlace })), days };
+}
+
 /** Lee datos/ completo. `problemas` dice qué archivo corregir; `ciudades` trae los periodos de cada una. */
 export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
   const problemas = [];
@@ -125,6 +140,8 @@ export function leer(raiz = RAIZ, hoy = hoyEnColombia()) {
     return { country: pais, updated: todos.map((a) => String(a.d.revisado)).sort().at(-1), lines: todos.flatMap((a) => telefonos(a, a.mal)) };
   });
   if (phones.length) data.phones = phones;
+  const holidays = archivos('festivos').map(festivos);
+  if (holidays.length) data.holidays = holidays;
   // Los cuadrantes pesan: aquí solo va cuándo cambiaron, y la app baja el de su ciudad si le falta.
   const zonas = join(raiz, 'cuadrantes');
   const patrols = (existsSync(zonas) ? readdirSync(zonas) : []).filter((f) => f.endsWith('.json')).sort().map((f) => ({ city: f.slice(0, -5), ...JSON.parse(readFileSync(join(zonas, f), 'utf8')) }));
@@ -143,6 +160,10 @@ export function armar(data, raiz = RAIZ, hoy = hoyEnColombia()) {
     // La app solo cambia sus reglas por unas más nuevas: si algo cambió, la fecha también.
     const mismas = igual(antes.picoPlaca?.rules, data.picoPlaca.rules);
     data.picoPlaca.updated = [data.picoPlaca.updated, mismas ? antes.picoPlaca.updated : hoy].sort().at(-1);
+  }
+  for (const h of data.holidays ?? []) {
+    const previo = antes.holidays?.find((x) => x.country === h.country);
+    h.updated = [h.updated, igual([previo?.days, previo?.sources], [h.days, h.sources]) ? previo.updated : hoy].sort().at(-1);
   }
   for (const p of data.phones ?? []) {
     const previo = antes.phones?.find((x) => x.country === p.country);

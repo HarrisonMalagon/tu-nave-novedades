@@ -1,6 +1,6 @@
 # Novedades de Tu Nave
 
-Datos públicos que la app Tu Nave descarga sola: pico y placa, teléfonos útiles, avisos, aliados, clubes, rodadas y fondos de ciudad. No hay datos de quienes la usan.
+Datos públicos que la app Tu Nave descarga sola: pico y placa, teléfonos útiles, festivos, avisos, aliados, clubes, rodadas y fondos de ciudad. No hay datos de quienes la usan.
 
 **No es un sitio oficial.** El pico y placa se toma de alcaldías y secretarías de movilidad o, si no han publicado, de prensa que las cita. Cada periodo lleva su fuente. Ante la duda, manda la página de tu ciudad.
 
@@ -9,6 +9,7 @@ Datos públicos que la app Tu Nave descarga sola: pico y placa, teléfonos útil
 | Carpeta | Qué lleva |
 |---|---|
 | `datos/pico-y-placa/` | Un archivo por ciudad, con sus periodos y fuentes |
+| `datos/festivos/` | Un archivo por país, con la regla de cada festivo |
 | `datos/telefonos/` | Emergencias, carretera y apoyo. Una carpeta por país: `nacional.json` y un archivo por ciudad |
 | `datos/avisos/` | Noticias que se ven en la app |
 | `datos/aliados/` | Talleres y tiendas con beneficios |
@@ -46,6 +47,16 @@ Las fechas y los dígitos de este ejemplo son inventados.
 - Diez días antes de que se acaben las fechas, se abre un aviso en la pestaña **Issues**.
 
 La app busca novedades cada seis horas, más o menos.
+
+## Festivos
+
+`datos/festivos/co.json` no lleva fechas de cada año, sino reglas; la app calcula el mes que se abre.
+
+- `"dia": "07-20"` es una fecha fija. `"pascua": -2` son los días desde el Domingo de Pascua.
+- `"alLunes": true` lo pasa al lunes siguiente si no cae en lunes.
+- `"desde": 2026` o `"hasta": 2030` si una ley lo crea o lo quita.
+
+Otro país es otro archivo con su código, como `ec.json`. También cuentan para el pico y placa, así que cada cambio necesita la ley como fuente.
 
 ## Actualizar un teléfono
 
