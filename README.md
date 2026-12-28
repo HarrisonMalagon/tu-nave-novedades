@@ -17,6 +17,7 @@ Datos públicos que la app Tu Nave descarga sola: pico y placa, día sin carro y
 | `datos/clubes/` y `datos/rodadas/` | Clubes y sus salidas |
 | `datos/fondos-de-ciudad/` | Dibujos para el fondo del garaje |
 | `cuadrantes/` | Cuadrantes de policía y CAI de Bogotá. Los trae `herramientas/cuadrantes.mjs`: no lo edites |
+| `catalogo/` | Archivos cifrados que solo abre la app. No los edites ni los renombres |
 | `plantillas/` | Ejemplos para copiar. No llegan a la app |
 | `herramientas/` | Lo que revisa y une los archivos |
 | `tunave.json` | Lo que descarga la app. **Se arma solo: no lo edites** |
