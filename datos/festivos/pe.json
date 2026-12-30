@@ -1,0 +1,79 @@
+{
+  "revisado": "2026-12-30",
+  "fuentes": [
+    {
+      "nombre": "Feriados de 2027, El Comercio",
+      "enlace": "https://elcomercio.pe/respuestas/cuando/todos-los-feriados-2027-en-peru-estas-son-las-fechas-confirmadas-tdpe-noticia/"
+    },
+    {
+      "nombre": "Proyecto para pasar seis a lunes, sin aprobar, RPP",
+      "enlace": "https://rpp.pe/economia/economia/feriados-2027-gobierno-presenta-proyecto-de-ley-para-mover-seis-de-descanso-el-proximo-ano-cuales-cambiarian-de-fecha-noticia-1722939"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Jueves Santo",
+      "pascua": -3
+    },
+    {
+      "nombre": "Viernes Santo",
+      "pascua": -2
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01"
+    },
+    {
+      "nombre": "Batalla de Arica y Día de la Bandera",
+      "dia": "06-07"
+    },
+    {
+      "nombre": "San Pedro y San Pablo",
+      "dia": "06-29"
+    },
+    {
+      "nombre": "Día de la Fuerza Aérea",
+      "dia": "07-23"
+    },
+    {
+      "nombre": "Fiestas Patrias",
+      "dia": "07-28"
+    },
+    {
+      "nombre": "Fiestas Patrias, segundo día",
+      "dia": "07-29"
+    },
+    {
+      "nombre": "Batalla de Junín",
+      "dia": "08-06"
+    },
+    {
+      "nombre": "Santa Rosa de Lima",
+      "dia": "08-30"
+    },
+    {
+      "nombre": "Combate de Angamos",
+      "dia": "10-08"
+    },
+    {
+      "nombre": "Todos los Santos",
+      "dia": "11-01"
+    },
+    {
+      "nombre": "Inmaculada Concepción",
+      "dia": "12-08"
+    },
+    {
+      "nombre": "Batalla de Ayacucho",
+      "dia": "12-09"
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "revisado": "2026-12-30",
+  "lineas": [
+    {
+      "nombre": "Policía",
+      "numero": "105",
+      "para": "Central de emergencias de la PNP",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Bomberos",
+      "numero": "116",
+      "para": "Incendios, rescates y accidentes",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "SAMU",
+      "numero": "106",
+      "para": "Ambulancia y urgencias médicas",
+      "nota": "No atiende en todas las regiones. Si no contesta, marca 116.",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Defensa Civil",
+      "numero": "115",
+      "para": "Desastres e inundaciones",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Ambulancias de EsSalud",
+      "numero": "117",
+      "para": "Para asegurados, en Lima",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Cruz Roja",
+      "numero": "01 266 0481",
+      "para": "Atención de emergencias",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Policía de Carreteras",
+      "numero": "110",
+      "para": "Accidentes y ayuda en la vía",
+      "grupo": "carretera",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Alertas viales",
+      "enlace": "https://alertasviales.sutran.gob.pe/",
+      "para": "Mapa de la SUTRAN con vías cerradas o con restricción",
+      "grupo": "carretera",
+      "fuente": "https://www.gob.pe/sutran"
+    },
+    {
+      "nombre": "Línea 100",
+      "numero": "100",
+      "para": "Violencia familiar y sexual",
+      "grupo": "apoyo",
+      "fuente": "https://www.gob.pe/547"
+    },
+    {
+      "nombre": "Infosalud",
+      "numero": "113",
+      "para": "Orientación de salud",
+      "grupo": "apoyo",
+      "fuente": "https://www.gob.pe/547"
+    }
+  ]
+}
