@@ -1,0 +1,83 @@
+{
+  "revisado": "2026-12-31",
+  "fuentes": [
+    {
+      "nombre": "Ley 27.399",
+      "enlace": "https://www.argentina.gob.ar/normativa/nacional/ley-27399-281835/texto"
+    },
+    {
+      "nombre": "Lo que falta por decreto para 2027, La Nación",
+      "enlace": "https://www.lanacion.com.ar/feriados/calendario-de-feriados-2027-que-se-sabe-de-los-asuetos-y-fines-de-semana-largos-del-ano-que-viene-nid29122026/"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Carnaval, lunes",
+      "pascua": -48
+    },
+    {
+      "nombre": "Carnaval, martes",
+      "pascua": -47
+    },
+    {
+      "nombre": "Memoria por la Verdad y la Justicia",
+      "dia": "03-24"
+    },
+    {
+      "nombre": "Viernes Santo",
+      "pascua": -2
+    },
+    {
+      "nombre": "Veterano y Caídos en Malvinas",
+      "dia": "04-02"
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01"
+    },
+    {
+      "nombre": "Revolución de Mayo",
+      "dia": "05-25"
+    },
+    {
+      "nombre": "General Güemes",
+      "dia": "06-17",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "General Belgrano",
+      "dia": "06-20"
+    },
+    {
+      "nombre": "Independencia",
+      "dia": "07-09"
+    },
+    {
+      "nombre": "General San Martín",
+      "dia": "08-17",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Diversidad Cultural",
+      "dia": "10-12",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Soberanía Nacional",
+      "dia": "11-20",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Inmaculada Concepción",
+      "dia": "12-08"
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

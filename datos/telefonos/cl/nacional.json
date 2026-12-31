@@ -1,0 +1,54 @@
+{
+  "revisado": "2026-12-31",
+  "lineas": [
+    {
+      "nombre": "Carabineros",
+      "numero": "133",
+      "para": "Policía y accidentes de tránsito",
+      "grupo": "emergencia",
+      "fuente": "https://www.chileatiende.gob.cl/fichas/139663-fono-emergencias-133"
+    },
+    {
+      "nombre": "Ambulancia",
+      "numero": "131",
+      "para": "SAMU, urgencias médicas",
+      "grupo": "emergencia",
+      "fuente": "https://www.24horas.cl/actualidad/nacional/donde-llamar-estos-son-los-numeros-de-emergencia-en-comunas-afectadas"
+    },
+    {
+      "nombre": "Bomberos",
+      "numero": "132",
+      "para": "Incendios y rescates",
+      "grupo": "emergencia",
+      "fuente": "https://exteriores.gob.es/Consulados/santiagodechile/es/ViajarA/Paginas/Seguridad-y-otros-aspecto.aspx"
+    },
+    {
+      "nombre": "PDI",
+      "numero": "134",
+      "para": "Policía de Investigaciones",
+      "grupo": "emergencia",
+      "fuente": "https://exteriores.gob.es/Consulados/santiagodechile/es/ViajarA/Paginas/Seguridad-y-otros-aspecto.aspx"
+    },
+    {
+      "nombre": "Conaf",
+      "numero": "130",
+      "para": "Incendios forestales",
+      "grupo": "emergencia",
+      "fuente": "https://www.24horas.cl/actualidad/nacional/donde-llamar-estos-son-los-numeros-de-emergencia-en-comunas-afectadas"
+    },
+    {
+      "nombre": "Socorro Andino",
+      "numero": "136",
+      "para": "Rescate en montaña",
+      "grupo": "emergencia",
+      "fuente": "https://exteriores.gob.es/Consulados/santiagodechile/es/ViajarA/Paginas/Seguridad-y-otros-aspecto.aspx"
+    },
+    {
+      "nombre": "Rescate marítimo",
+      "numero": "137",
+      "para": "Búsqueda y salvamento en el mar",
+      "grupo": "emergencia",
+      "fuente": "https://exteriores.gob.es/Consulados/santiagodechile/es/ViajarA/Paginas/Seguridad-y-otros-aspecto.aspx"
+    }
+  ]
+}

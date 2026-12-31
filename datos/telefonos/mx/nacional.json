@@ -1,0 +1,33 @@
+{
+  "revisado": "2026-12-31",
+  "lineas": [
+    {
+      "nombre": "Emergencias",
+      "numero": "911",
+      "para": "Policía, ambulancia y bomberos",
+      "grupo": "emergencia",
+      "fuente": "https://www.gob.mx/911"
+    },
+    {
+      "nombre": "Ángeles Verdes",
+      "numero": "078",
+      "para": "Auxilio mecánico gratis en carretera",
+      "grupo": "carretera",
+      "fuente": "https://www.gob.mx/sectur/angelesverdes"
+    },
+    {
+      "nombre": "Capufe",
+      "numero": "074",
+      "para": "Autopistas de cuota que administra Capufe",
+      "grupo": "carretera",
+      "fuente": "https://www.excelsior.com.mx/nacional/como-solicitar-auxilio-vial-gratis-capufe-y-angeles-verdes-telefono"
+    },
+    {
+      "nombre": "Guardia Nacional",
+      "numero": "088",
+      "para": "Seguridad en carreteras federales",
+      "grupo": "carretera",
+      "fuente": "https://www.unotv.com/nacional/telefonos-emergencia-auxilio-carretera-capufe-angeles-verdes/"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "revisado": "2026-12-31",
+  "lineas": [
+    {
+      "nombre": "Emergencias",
+      "numero": "911",
+      "para": "Central de emergencias",
+      "grupo": "emergencia",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    },
+    {
+      "nombre": "Ambulancia",
+      "numero": "107",
+      "para": "SAME, emergencias médicas",
+      "grupo": "emergencia",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    },
+    {
+      "nombre": "Bomberos",
+      "numero": "100",
+      "para": "Incendios y rescates",
+      "grupo": "emergencia",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    },
+    {
+      "nombre": "Defensa Civil",
+      "numero": "103",
+      "para": "Desastres e inundaciones",
+      "grupo": "emergencia",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    },
+    {
+      "nombre": "Estado de las rutas",
+      "numero": "140",
+      "para": "Vialidad Nacional",
+      "nota": "Si no contesta: 0800 222 6272.",
+      "grupo": "carretera",
+      "fuente": "https://www.argentina.gob.ar/obras-publicas/vialidad-nacional/estado-de-las-rutas"
+    },
+    {
+      "nombre": "Línea 144",
+      "numero": "144",
+      "para": "Violencia de género",
+      "grupo": "apoyo",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    },
+    {
+      "nombre": "Prevención del suicidio",
+      "numero": "135",
+      "para": "Escucha y orientación",
+      "grupo": "apoyo",
+      "fuente": "https://www.argentina.gob.ar/tema/emergencias"
+    }
+  ]
+}

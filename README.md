@@ -72,6 +72,7 @@ En `datos/dia-sin-carro/` va un archivo por ciudad. Pon solo fechas que ya tenga
 
 - `"dia": "07-20"` es una fecha fija. `"pascua": -2` son los días desde el Domingo de Pascua.
 - `"alLunes": true` lo pasa al lunes siguiente si no cae en lunes.
+- `"mover": [0, 0, -1, -2, 4, 3, 0]` es para otras leyes: cuántos días se corre según el día en que caiga, de domingo a sábado. Con `null`, ese año no es festivo.
 - `"desde": 2026` o `"hasta": 2030` si una ley lo crea o lo quita.
 
 Otro país es otro archivo con su código, como `ec.json`. También cuentan para el pico y placa, así que cada cambio necesita la ley como fuente.

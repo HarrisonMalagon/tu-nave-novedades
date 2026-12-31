@@ -1,0 +1,82 @@
+{
+  "revisado": "2026-12-31",
+  "fuentes": [
+    {
+      "nombre": "Ley 139-97",
+      "enlace": "https://republica-dominicana.justia.com/nacionales/leyes/ley-139-97/gdoc"
+    },
+    {
+      "nombre": "Calendario oficial de 2027, Revista Mercado",
+      "enlace": "https://revistamercado.do/money-invest/daily-news/feriados-2027-calendario-oficial-ministerio-de-trabajo/"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Santos Reyes",
+      "dia": "01-06",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Nuestra Señora de la Altagracia",
+      "dia": "01-21"
+    },
+    {
+      "nombre": "Día de Duarte",
+      "dia": "01-26",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Independencia Nacional",
+      "dia": "02-27"
+    },
+    {
+      "nombre": "Viernes Santo",
+      "pascua": -2
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01",
+      "mover": [1, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Corpus Christi",
+      "pascua": 60
+    },
+    {
+      "nombre": "Día de la Restauración",
+      "dia": "08-16",
+      "mover": [0, 0, -1, -2, 4, 3, 0],
+      "hasta": 2027
+    },
+    {
+      "nombre": "Día de la Restauración",
+      "dia": "08-16",
+      "desde": 2028,
+      "hasta": 2028
+    },
+    {
+      "nombre": "Día de la Restauración",
+      "dia": "08-16",
+      "mover": [0, 0, -1, -2, 4, 3, 0],
+      "desde": 2029,
+      "hasta": 2031
+    },
+    {
+      "nombre": "Nuestra Señora de las Mercedes",
+      "dia": "09-24"
+    },
+    {
+      "nombre": "Día de la Constitución",
+      "dia": "11-06",
+      "mover": [0, 0, -1, -2, 4, 3, 0]
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

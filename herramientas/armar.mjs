@@ -104,7 +104,7 @@ function telefonos(archivo, mal) {
     const no = (texto) => mal(`línea ${i + 1} (${l.nombre ?? 'sin nombre'}): ${texto}`);
     if (!l.nombre || !l.para) no('lleva «nombre» y «para»');
     // Sin asteriscos ni # al final: esos son códigos que cambian cosas en el teléfono.
-    if (l.numero ? !/^(#\d{3,4}|\d{3}|\d[\d ]{6,16})$/.test(l.numero) : !esEnlace(l.enlace)) no('«numero» va como "123", "#767" o "601 364 9400"; una página lleva «enlace» https://');
+    if (l.numero ? !/^(#\d{3,4}|\d{3,4}|\d[\d ]{6,16})$/.test(l.numero) : !esEnlace(l.enlace)) no('«numero» va como "123", "#767" o "601 364 9400"; una página lleva «enlace» https://');
     if (!esEnlace(l.fuente)) no('«fuente» es la página donde se publicó, con https://');
     if (id === 'nacional' && !GRUPOS[l.grupo]) no(`«grupo» es ${Object.keys(GRUPOS).join(', ')}`);
     return { name: l.nombre, body: l.para, number: l.numero ?? null, link: l.numero ? null : l.enlace, note: l.nota ?? '', group: id === 'nacional' ? GRUPOS[l.grupo] : 'city', city: id === 'nacional' ? null : id, source: l.fuente };
@@ -121,7 +121,8 @@ function festivos({ id, d, mal }) {
     if (!f.nombre) no('falta «nombre»');
     if (f.dia ? !esFecha(`2024-${f.dia}`) || f.dia === '02-29' : !Number.isInteger(f.pascua)) no('lleva «dia» como "07-20", o «pascua» con los días desde el Domingo de Pascua');
     for (const k of ['desde', 'hasta']) if (f[k] !== undefined && !Number.isInteger(f[k])) no(`«${k}» es un año, como 2026`);
-    return { name: f.nombre, day: f.dia ?? null, easter: f.dia ? null : f.pascua, toMonday: f.alLunes === true, from: f.desde ?? null, to: f.hasta ?? null };
+    if (f.mover !== undefined && (f.alLunes || !Array.isArray(f.mover) || f.mover.length !== 7 || !f.mover.every((n) => n === null || (Number.isInteger(n) && Math.abs(n) < 7)))) no('«mover» lleva siete valores, de domingo a sábado: días que se corre o null si ese año no hay. No va con «alLunes»');
+    return { name: f.nombre, day: f.dia ?? null, easter: f.dia ? null : f.pascua, toMonday: f.alLunes === true, ...(f.mover && { move: f.mover }), from: f.desde ?? null, to: f.hasta ?? null };
   });
   return { country: id, updated: d.revisado, sources: (d.fuentes ?? []).map((f) => ({ name: f.nombre, link: f.enlace })), days };
 }

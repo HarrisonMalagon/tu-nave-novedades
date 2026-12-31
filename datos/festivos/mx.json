@@ -1,0 +1,52 @@
+{
+  "revisado": "2026-12-31",
+  "fuentes": [
+    {
+      "nombre": "Artículo 74 de la Ley Federal del Trabajo",
+      "enlace": "https://mexico.justia.com/federales/leyes/ley-federal-del-trabajo/titulo-tercero/capitulo-iii/"
+    },
+    {
+      "nombre": "Descanso obligatorio en 2027, Siempre al Día",
+      "enlace": "https://siemprealdia.co/mexico/derecho-laboral/dias-de-descanso-obligatorio-2027/"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Día de la Constitución",
+      "dia": "02-01",
+      "alLunes": true
+    },
+    {
+      "nombre": "Natalicio de Benito Juárez",
+      "dia": "03-15",
+      "alLunes": true
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01"
+    },
+    {
+      "nombre": "Jornada electoral",
+      "dia": "06-06",
+      "desde": 2027,
+      "hasta": 2027
+    },
+    {
+      "nombre": "Independencia",
+      "dia": "09-16"
+    },
+    {
+      "nombre": "Revolución Mexicana",
+      "dia": "11-15",
+      "alLunes": true
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

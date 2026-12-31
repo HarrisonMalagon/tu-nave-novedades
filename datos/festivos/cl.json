@@ -1,0 +1,99 @@
+{
+  "revisado": "2026-12-31",
+  "fuentes": [
+    {
+      "nombre": "Feriados de 2027, La Tercera",
+      "enlace": "https://www.latercera.com/servicios/noticia/feriados-2027-en-chile-revisa-el-calendario-completo-con-fines-de-semana-largos/"
+    },
+    {
+      "nombre": "Ley 19.668, los que se corren al lunes",
+      "enlace": "https://www.bcn.cl/leychile/navegar?idLey=19668"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Feriado adicional de Año Nuevo",
+      "dia": "01-02",
+      "mover": [null, 0, null, null, null, null, null]
+    },
+    {
+      "nombre": "Viernes Santo",
+      "pascua": -2
+    },
+    {
+      "nombre": "Sábado Santo",
+      "pascua": -1
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01"
+    },
+    {
+      "nombre": "Glorias Navales",
+      "dia": "05-21"
+    },
+    {
+      "nombre": "Pueblos Indígenas",
+      "dia": "06-21",
+      "desde": 2026,
+      "hasta": 2027
+    },
+    {
+      "nombre": "San Pedro y San Pablo",
+      "dia": "06-29",
+      "mover": [0, 0, -1, -2, -3, 3, 0]
+    },
+    {
+      "nombre": "Virgen del Carmen",
+      "dia": "07-16"
+    },
+    {
+      "nombre": "Asunción de la Virgen",
+      "dia": "08-15"
+    },
+    {
+      "nombre": "Feriado adicional de Fiestas Patrias",
+      "dia": "09-17",
+      "mover": [null, 0, null, null, null, 0, null]
+    },
+    {
+      "nombre": "Independencia Nacional",
+      "dia": "09-18"
+    },
+    {
+      "nombre": "Glorias del Ejército",
+      "dia": "09-19"
+    },
+    {
+      "nombre": "Feriado adicional de Fiestas Patrias",
+      "dia": "09-20",
+      "mover": [null, null, null, null, null, 0, null]
+    },
+    {
+      "nombre": "Encuentro de Dos Mundos",
+      "dia": "10-12",
+      "mover": [0, 0, -1, -2, -3, 3, 0]
+    },
+    {
+      "nombre": "Iglesias Evangélicas y Protestantes",
+      "dia": "10-31",
+      "mover": [0, 0, -4, 2, 0, 0, 0]
+    },
+    {
+      "nombre": "Todos los Santos",
+      "dia": "11-01"
+    },
+    {
+      "nombre": "Inmaculada Concepción",
+      "dia": "12-08"
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

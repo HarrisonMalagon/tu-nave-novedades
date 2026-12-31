@@ -1,0 +1,47 @@
+{
+  "revisado": "2026-12-31",
+  "lineas": [
+    {
+      "nombre": "Policía",
+      "numero": "110",
+      "para": "Policía Nacional Civil",
+      "grupo": "emergencia",
+      "fuente": "https://pnc.gob.gt/"
+    },
+    {
+      "nombre": "Bomberos Voluntarios",
+      "numero": "122",
+      "para": "Incendios, rescates y ambulancia",
+      "grupo": "emergencia",
+      "fuente": "https://emisorasunidas.com/nacional/2025/12/24/guia-de-numeros-de-emergencia-por-celebraciones-de-fin-de-ano/"
+    },
+    {
+      "nombre": "Bomberos Municipales",
+      "numero": "123",
+      "para": "Incendios, rescates y ambulancia",
+      "grupo": "emergencia",
+      "fuente": "https://emisorasunidas.com/nacional/2025/12/24/guia-de-numeros-de-emergencia-por-celebraciones-de-fin-de-ano/"
+    },
+    {
+      "nombre": "Conred",
+      "numero": "119",
+      "para": "Desastres naturales",
+      "grupo": "emergencia",
+      "fuente": "https://emisorasunidas.com/nacional/2025/12/24/guia-de-numeros-de-emergencia-por-celebraciones-de-fin-de-ano/"
+    },
+    {
+      "nombre": "Provial",
+      "numero": "1520",
+      "para": "Vehículos varados y accidentes en carretera",
+      "grupo": "carretera",
+      "fuente": "https://emisorasunidas.com/nacional/2025/12/24/guia-de-numeros-de-emergencia-por-celebraciones-de-fin-de-ano/"
+    },
+    {
+      "nombre": "Tránsito de la capital",
+      "numero": "1551",
+      "para": "Accidentes y bloqueos en la Ciudad de Guatemala",
+      "grupo": "carretera",
+      "fuente": "https://emisorasunidas.com/nacional/2025/12/24/guia-de-numeros-de-emergencia-por-celebraciones-de-fin-de-ano/"
+    }
+  ]
+}

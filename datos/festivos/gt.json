@@ -1,0 +1,52 @@
+{
+  "revisado": "2026-12-31",
+  "fuentes": [
+    {
+      "nombre": "Asuetos de 2027, Prensa Libre",
+      "enlace": "https://www.prensalibre.com/vida/asuetos-y-feriados-del-2027-en-guatemala-estas-son-las-fechas-de-descanso-y-los-fines-de-semana-largos-del-ano/"
+    }
+  ],
+  "festivos": [
+    {
+      "nombre": "Año Nuevo",
+      "dia": "01-01"
+    },
+    {
+      "nombre": "Jueves Santo",
+      "pascua": -3
+    },
+    {
+      "nombre": "Viernes Santo",
+      "pascua": -2
+    },
+    {
+      "nombre": "Sábado Santo",
+      "pascua": -1
+    },
+    {
+      "nombre": "Día del Trabajo",
+      "dia": "05-01"
+    },
+    {
+      "nombre": "Día del Ejército",
+      "dia": "06-30",
+      "mover": [1, 0, -1, -2, 4, 3, 2]
+    },
+    {
+      "nombre": "Independencia",
+      "dia": "09-15"
+    },
+    {
+      "nombre": "Revolución de 1944",
+      "dia": "10-20"
+    },
+    {
+      "nombre": "Todos los Santos",
+      "dia": "11-01"
+    },
+    {
+      "nombre": "Navidad",
+      "dia": "12-25"
+    }
+  ]
+}

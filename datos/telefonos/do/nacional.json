@@ -1,0 +1,20 @@
+{
+  "revisado": "2026-12-31",
+  "lineas": [
+    {
+      "nombre": "Emergencias",
+      "numero": "911",
+      "para": "Policía, ambulancia y bomberos",
+      "grupo": "emergencia",
+      "fuente": "https://911.gob.do/"
+    },
+    {
+      "nombre": "Asistencia vial",
+      "numero": "511",
+      "para": "Averías y accidentes en las carreteras principales",
+      "nota": "Reemplazó al 829 688 1000. Si hay heridos, marca 911.",
+      "grupo": "carretera",
+      "fuente": "https://elnuevodiario.com.do/rd-vial-anuncia-nuevo-numero-de-asistencia-vial/"
+    }
+  ]
+}
