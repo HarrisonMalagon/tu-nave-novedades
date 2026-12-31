@@ -42,10 +42,9 @@
       ]
     },
     {
-      "confirmado": false,
-      "nota": "Sin decreto al 26 de diciembre de 2026. La prensa cita a Movilidad: semana pedagógica del 4 al 8 de enero y multas desde el 12. Falta la fecha de inicio exacta y la de fin.",
+      "confirmado": true,
       "desde": "2027-01-01",
-      "hasta": "",
+      "hasta": "2027-06-30",
       "digitos": {
         "lunes": "78",
         "martes": "90",
@@ -53,14 +52,15 @@
         "jueves": "34",
         "viernes": "56"
       },
+      "revisado": "2026-12-31",
       "fuentes": [
         {
-          "nombre": "Occidente, 24 dic 2026",
-          "enlace": "https://occidente.co/cali/pico-y-placa-en-cali-corre-digitos-en-2027/"
+          "nombre": "Alcaldía de Cali, primer semestre de 2027",
+          "enlace": "https://www.cali.gov.co/movilidad/publicaciones/196271/pico-y-placa-en-cali-durante-el-primer-semestre-de-2027-conoce-horarios-excepciones-y-tasa-por-congestion/"
         },
         {
-          "nombre": "Pulzo, 23 dic 2026",
-          "enlace": "https://www.pulzo.com/nacion/pico-y-placa-cali-2027-nuevos-dias-de-restriccion-rotacion-y-horarios-confirmados-PP5387283A"
+          "nombre": "Semana, Decreto 4112.010.20.1964 de 2026",
+          "enlace": "https://www.semana.com/vehiculos/articulo/pico-y-placa-en-cali-esta-sera-la-nueva-rotacion-para-el-primer-semestre-de-2027/202647/"
         }
       ]
     }

@@ -21,7 +21,7 @@
     {
       "confirmado": true,
       "desde": "2026-11-03",
-      "hasta": "2026-12-31",
+      "hasta": "2027-01-11",
       "digitos": {
         "lunes": "12",
         "martes": "34",
@@ -40,11 +40,15 @@
         },
         {
           "desde": "2026-12-31",
-          "hasta": "2026-12-31"
+          "hasta": "2027-01-11"
         }
       ],
-      "revisado": "2026-12-26",
+      "revisado": "2026-12-31",
       "fuentes": [
+        {
+          "nombre": "Alcaldía de Manizales, sin pico y placa durante la Feria",
+          "enlace": "https://centrodeinformacion.manizales.gov.co/manizales-suspende-el-pico-y-placa-durante-la-feria-para-facilitar-la-movilidad-y-recibir-a-sus-visitantes/"
+        },
         {
           "nombre": "Alcaldía de Manizales, prórroga hasta el 30 de diciembre",
           "enlace": "https://centrodeinformacion.manizales.gov.co/pico-y-placa-se-mantendra-en-manizales-hasta-el-30-de-diciembre-para-atender-la-movilidad-de-fin-de-ano/"
